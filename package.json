@@ -1,0 +1,19 @@
+{
+  "name": "playwright_typescript_2026",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "record": "node tools/record.cjs",
+    "test": "playwright test",
+    "test:recordings": "playwright test --config=playwright.recordings.config.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.4"
+  }
+}

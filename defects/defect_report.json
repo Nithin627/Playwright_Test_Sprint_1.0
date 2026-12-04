@@ -1,0 +1,27 @@
+{
+  "totalDefects": 1,
+  "defects": [
+    {
+      "id": "DEF-001",
+      "title": "Timeout while locating the Add to cart link on the home page",
+      "severity": "High",
+      "status": "Open",
+      "category": "Automation/Locator",
+      "summary": "During the complete Playwright suite execution, the test in tests/test-1.spec.ts timed out waiting for the Add to cart link on the home page.",
+      "affectedArea": "Homepage product action flow",
+      "observedBehavior": "Playwright waited for getByRole('link', { name: 'Add to cart' }) for 30000 ms and did not resolve a matching element within the timeout.",
+      "expectedBehavior": "The automation should locate and click the Add to cart link for the first visible product on the home page.",
+      "rootCauseCategory": "locator",
+      "evidence": {
+        "testFile": "tests/test-1.spec.ts",
+        "executionCommand": "npx playwright test --project=chromium --reporter=line",
+        "executionSummary": "11 tests executed; 10 passed; 1 failed",
+        "errorMessage": "locator.click: Test timeout of 30000ms exceeded. waiting for getByRole('link', { name: 'Add to cart' })",
+        "failureLine": "await page.getByRole('link', { name: 'Add to cart' }).click();"
+      },
+      "requirementReference": "No requirement for this workflow was documented in the provided assessment material. This defect entry is based only on the actual execution evidence observed during Playwright execution.",
+      "isPrediction": false,
+      "isObservedDefect": true
+    }
+  ]
+}

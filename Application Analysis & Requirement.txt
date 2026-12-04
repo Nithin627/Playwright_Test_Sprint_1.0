@@ -1,0 +1,254 @@
+Application Analysis & Requirement
+
+Scope and source of truth
+- This document is based on the live application behavior observed on https://automationpractice.techwithjatin.com/ and on the project material available in the workspace.
+- A User Stories.txt file was not found in the workspace during review. Therefore, the criteria below are based only on the actual form that exists in the application and the validation behavior that is presently enforced by that form.
+- No assumptions have been added beyond what the application currently demonstrates.
+
+MODULE: Search
+USER STORY: Search for products using the site search box
+STORY ID: Not specified in the provided material
+
+Relevant fields in the live application
+- Form ID: searchbox
+- Action: //automationpractice.techwithjatin.com/search
+- Method: GET
+- Field: search_query
+  - Element ID: search_query_top
+  - HTML type: text
+  - Name: search_query
+  - Placeholder: Search
+- Submit button:
+  - Name: submit_search
+  - HTML type: submit
+- Additional form inputs present in the same form but not user-entered:
+  - controller (hidden, value = search)
+  - orderby (hidden, value = position)
+  - orderway (hidden, value = desc)
+
+Observed application rules
+- The search field is not marked as required.
+- No HTML validation rule (for example required, pattern, minlength, maxlength, type=email, numeric validation) was observed on the search text input.
+- The application accepts an empty search submission without blocking the user.
+- When empty input is submitted, the application navigates to the search page and displays: "0 results have been found."
+- No validation message is displayed for an empty value.
+- No numeric validation rule was identified for this field.
+- No format validation rule was identified for this field.
+
+Acceptance Criteria for the Search module
+
+AC-01: Search form availability
+- Given the user is on the homepage or any page containing the site header,
+- When the page loads,
+- Then the search form is present and includes a text field named search_query with the HTML ID search_query_top.
+- Observed behavior: verified on the live page.
+- Notes: This is the only form element directly observed for the search capability; no additional search form IDs were found.
+
+AC-02: Search field type
+- Given the search form is visible,
+- When the user inspects the field,
+- Then the field is an HTML text input with type="text" and the ID search_query_top.
+- Observed behavior: verified from the live DOM.
+- Notes: No alternative field type or custom validation control was observed for this field.
+
+AC-03: Search field optionality
+- Given the search field is empty,
+- When the user submits the form without entering a value,
+- Then the submission is accepted by the application.
+- Observed behavior: verified by submitting an empty search; the browser navigated to the search result page without any blocking validation.
+- Notes: The field is not marked as required, and no required validation rule is enforced by the application.
+
+AC-04: Empty value behavior
+- Given the search field contains an empty string,
+- When the user clicks the search button,
+- Then the URL is submitted as a search request and the result page loads.
+- Observed result: https://automationpractice.techwithjatin.com/search?controller=search&orderby=position&orderway=desc&search_query=&submit_search=
+- And the page displays: "0 results have been found."
+- Observed behavior: verified in the live application.
+- Notes: This is the actual empty-value behavior and is not an assumed requirement.
+
+AC-05: Validation behavior for empty input
+- Given the user leaves the search field blank,
+- When the form is submitted,
+- Then no inline validation error, custom message, or blocking state is displayed.
+- Observed behavior: no validation message was displayed during live submission.
+- Notes: The application does not enforce a validation rule for empty values.
+
+AC-06: No format validation rule
+- Given the user enters any text into the search field,
+- When the form is submitted,
+- Then the application does not enforce a format rule for the field that is visible in the page markup.
+- Observed behavior: no pattern, minlength, maxlength, numeric validation, or email validation attribute was found on the field.
+- Notes: No specific value restrictions are supported by the application for this field based on the live page.
+
+AC-07: No numeric validation rule
+- Given the search field is used to enter numeric content,
+- When the field is submitted,
+- Then no numeric-only validation is enforced by the page.
+- Observed behavior: the field is a general text input with no numeric validation attributes.
+- Notes: This acceptance criterion is limited to the observed application behavior; no numeric rule is supported by the current implementation.
+
+AC-08: Submit action behavior
+- Given the user enters a value in the search field and clicks the submit button,
+- When the form submits,
+- Then the browser navigates to the search page using a GET request and the search parameters are sent.
+- Observed behavior: the form method is GET and the search request parameters are included in the URL.
+- Notes: This is based on the live HTML form definition and browser submission behavior.
+
+Positive and negative test scenarios
+
+Positive scenarios
+1. Positive: valid blank submission is accepted
+- Action: leave search_query_top empty and click the search button.
+- Expected result: form submits successfully, page loads with search results view, and displays "0 results have been found."
+- Status: observed and supported by current application behavior.
+
+2. Positive: field accepts a non-empty search string
+- Action: enter a non-empty value in search_query_top and click the search button.
+- Expected result: browser navigates to the search action URL and loads the search page.
+- Status: supported by the form structure and standard HTML form submission; no custom validation blocks submission.
+
+Negative scenarios
+1. Negative: empty search is not blocked
+- Action: leave search_query_top empty and submit.
+- Expected result: no validation error is shown; the request proceeds.
+- Status: observed behavior.
+
+2. Negative: no format validation is shown
+- Action: enter a value that would normally fail common format checks (for example, a numeric-only value or a short value).
+- Expected result: no additional validation rule is enforced by the page.
+- Status: not observed; the field is plain text and no validation rule was identified.
+
+3. Negative: no numeric validation is enforced
+- Action: enter numeric content only.
+- Expected result: the field is accepted as text and no numeric validation error is displayed.
+- Status: consistent with the live DOM, which contains no numeric validation rule.
+
+Assumptions explicitly excluded
+- No requirement for a required search field was found.
+- No requirement for minimum or maximum length was found.
+- No requirement for numeric-only or alphabetic-only validation was found.
+- No requirement for a specific validation message was found.
+- No requirement for blocking on empty values was found.
+
+Summary
+- The only specific, verified requirement for the current search field is that it is a text input and that an empty submission is accepted by the live application.
+- The application currently enforces no mandatory-field, numeric, or format validation for the search field.
+- Acceptance criteria should therefore reflect only the observed behavior and not introduce additional rules that are not implemented by the application.
+
+Field-level validation analysis
+
+Important distinction
+1. Assessment-specified rule: a rule explicitly provided in the assessment material or requirement set.
+2. Observed application behavior: a rule or behavior presently enforced or demonstrated by the running application.
+
+For this application, there is no assessment-provided validation rule for the search field beyond the fact that the form exists and that it accepts a text entry. The live application does not enforce required validation, format validation, or numeric validation for the field.
+
+Module: Search
+Form: searchbox
+
+Field 1: search_query
+- Field name: search_query
+- Field type: text input
+- Element ID: search_query_top
+- Required/Optional: Optional (observed application behavior); not marked with required attribute
+- Assessment-specified rule: None identified in the provided material for this field.
+- Observed application behavior:
+  - The field accepts an empty value without preventing submission.
+  - No validation message is displayed when left blank.
+  - No required rule is enforced in the DOM.
+  - No pattern, minlength, maxlength, numeric-only, or email-specific validation was observed.
+- Valid input rule:
+  - Assessment-specified rule: None identified.
+  - Observed application behavior: Any text value is accepted by the field as plain text; no custom restrictions were observed.
+- Invalid input rule:
+  - Assessment-specified rule: None identified.
+  - Observed application behavior: No invalid-input rule was enforced. Empty input is accepted, and no rule blocks non-empty values.
+- Minimum boundary:
+  - Assessment-specified rule: None identified.
+  - Observed application behavior: No minimum length rule is present in the DOM or application behavior.
+- Maximum boundary:
+  - Assessment-specified rule: None identified.
+  - Observed application behavior: No maximum length rule is present in the DOM or application behavior.
+- Character restrictions:
+  - Assessment-specified rule: None identified.
+  - Observed application behavior: No character restriction was identified; the field is plain text.
+- Number restrictions:
+  - Assessment-specified rule: None identified.
+  - Observed application behavior: No numeric-only or numeric-range validation was identified.
+- Empty value behavior:
+  - Assessment-specified rule: None identified.
+  - Observed application behavior: Empty value is accepted and submitted; the result page displays: "0 results have been found."
+- Valid behavior example:
+  - Enter a non-empty query such as a product name and submit.
+  - Result: request proceeds to the search page without any blocking validation.
+- Invalid behavior example:
+  - Leave the field empty and submit.
+  - Result: request still proceeds; no validation error appears; result page loads with zero results.
+
+Field 2: controller
+- Field name: controller
+- Field type: hidden input
+- Element ID: No element ID found
+- Required/Optional: Not user-editable field; treated as a system parameter
+- Assessment-specified rule: None identified.
+- Observed application behavior: Submitted automatically with value = search.
+- Valid input rule: Predefined value search.
+- Invalid input rule: No user-facing validation observed; hidden field is not expected to be manually edited by the user.
+- Minimum boundary: N/A
+- Maximum boundary: N/A
+- Character restrictions: N/A
+- Number restrictions: N/A
+- Empty value behavior: N/A; field is hidden and populated by the application.
+
+Field 3: orderby
+- Field name: orderby
+- Field type: hidden input
+- Element ID: No element ID found
+- Required/Optional: Not user-editable field; treated as a system parameter
+- Assessment-specified rule: None identified.
+- Observed application behavior: Submitted automatically with value = position.
+- Valid input rule: Predefined value position.
+- Invalid input rule: No validation observed for user input because it is not editable.
+- Minimum boundary: N/A
+- Maximum boundary: N/A
+- Character restrictions: N/A
+- Number restrictions: N/A
+- Empty value behavior: N/A; hidden field is populated by the app.
+
+Field 4: orderway
+- Field name: orderway
+- Field type: hidden input
+- Element ID: No element ID found
+- Required/Optional: Not user-editable field; treated as a system parameter
+- Assessment-specified rule: None identified.
+- Observed application behavior: Submitted automatically with value = desc.
+- Valid input rule: Predefined value desc.
+- Invalid input rule: No validation observed for user input because it is not editable.
+- Minimum boundary: N/A
+- Maximum boundary: N/A
+- Character restrictions: N/A
+- Number restrictions: N/A
+- Empty value behavior: N/A; hidden field is populated by the app.
+
+Field 5: submit_search
+- Field name: submit_search
+- Field type: submit button
+- Element ID: No element ID found
+- Required/Optional: N/A (control, not a data field)
+- Assessment-specified rule: None identified.
+- Observed application behavior: Clicking the button submits the form.
+- Valid input rule: No data validation rule; it triggers form submission.
+- Invalid input rule: No additional validation observed; it submits even when the search field is empty.
+- Minimum boundary: N/A
+- Maximum boundary: N/A
+- Character restrictions: N/A
+- Number restrictions: N/A
+- Empty value behavior: N/A; the button does not validate data itself.
+
+Final validation conclusion
+- The live application does not enforce required validation for the search field.
+- The live application does not enforce format validation, character restrictions, or numeric restrictions for the search field.
+- The live application accepts an empty search and proceeds with a zero-results page.
+- No assessment-specific validation rule beyond the basic form structure was available or evidenced in the provided material.
+- Therefore, any test case requiring a blocked submission for empty input would reflect an assumption, not the observed application behavior.
